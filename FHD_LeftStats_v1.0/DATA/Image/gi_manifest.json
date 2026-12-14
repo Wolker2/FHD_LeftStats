@@ -1,0 +1,90 @@
+{
+  "CargoBackgroundMirrored.gi": {
+    "source": "CargoBackgroundMirrored.png",
+    "mode": "0_32",
+    "width": 328,
+    "height": 598,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "CloseA.gi": {
+    "source": "CloseA.png",
+    "mode": "0_32",
+    "width": 68,
+    "height": 39,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "CloseD.gi": {
+    "source": "CloseD.png",
+    "mode": "0_32",
+    "width": 68,
+    "height": 39,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "CloseN.gi": {
+    "source": "CloseN.png",
+    "mode": "0_32",
+    "width": 68,
+    "height": 39,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "Frame.gi": {
+    "source": "Frame.png",
+    "mode": "2",
+    "width": 328,
+    "height": 598,
+    "frame_type": 2,
+    "layers": 3
+  },
+  "HoldA.gi": {
+    "source": "HoldA.png",
+    "mode": "0_32",
+    "width": 69,
+    "height": 37,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "HoldD.gi": {
+    "source": "HoldD.png",
+    "mode": "0_32",
+    "width": 69,
+    "height": 37,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "HoldN.gi": {
+    "source": "HoldN.png",
+    "mode": "0_32",
+    "width": 69,
+    "height": 37,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "SkillNegativeMirrored.gi": {
+    "source": "SkillNegativeMirrored.png",
+    "mode": "0_32",
+    "width": 29,
+    "height": 43,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "SkillNormalMirrored.gi": {
+    "source": "SkillNormalMirrored.png",
+    "mode": "0_32",
+    "width": 29,
+    "height": 43,
+    "frame_type": 0,
+    "layers": 1
+  },
+  "SkillPositiveMirrored.gi": {
+    "source": "SkillPositiveMirrored.png",
+    "mode": "0_32",
+    "width": 29,
+    "height": 43,
+    "frame_type": 0,
+    "layers": 1
+  }
+}

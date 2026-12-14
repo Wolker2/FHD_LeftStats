@@ -1,0 +1,1418 @@
+BV ^{
+    OnLoad ^{
+        FHD_LeftStats_Init ~{
+            01=InterfaceState('Ship','PanelRight',-1);
+            02=InterfaceState('Ship','PanelRH',-1);
+            03=InterfaceState('Ship','ToRH',-1);
+            04=InterfaceState('Ship','FromRH',-1);
+            05=InterfacePos('Ship','PanelRight',0,0,0);
+            06=InterfaceState('Ship','FHD_LeftStatsPanel',-1);
+            07=while(ShipFindCustomShipInfoByType(Player(),'FHD_LeftStats_01') >= 0) ShipDeleteCustomShipInfo(Player(),'FHD_LeftStats_01');
+            08=ShipAddCustomShipInfo(Player(),'FHD_LeftStats_01','NoShow');
+        }
+    }
+    OnStart ^{
+        FHD_LeftStats_Init ~{
+            01=InterfaceState('Ship','PanelRight',-1);
+            02=InterfaceState('Ship','PanelRH',-1);
+            03=InterfaceState('Ship','ToRH',-1);
+            04=InterfaceState('Ship','FromRH',-1);
+            05=InterfacePos('Ship','PanelRight',0,0,0);
+            06=InterfaceState('Ship','FHD_LeftStatsPanel',-1);
+            07=while(ShipFindCustomShipInfoByType(Player(),'FHD_LeftStats_01') >= 0) ShipDeleteCustomShipInfo(Player(),'FHD_LeftStats_01');
+            08=ShipAddCustomShipInfo(Player(),'FHD_LeftStats_01','NoShow');
+        }
+    }
+}
+ML ^{
+    Ship ^{
+        Panel ^{
+            Panel ^{
+            }
+            Panel ^{
+                Panel ^{
+                }
+                Panel ^{
+                }
+                Panel ^{
+                    Panel ^{
+                    }
+                    Panel ^{
+                        Active=False
+                        GAI ^{
+                            KindX=Center
+                            KindY=Center
+                            Name=FHD_Clipped_CaptainA
+                            PBuf=True
+                            Pos=46,40,4
+                            Size=99,110
+                            TransColor=255,0,255
+                        }
+                        GraphBuf ^{
+                            Name=FHD_Clipped_RewardsImg
+                            Pos=49,150,-1
+                            Size=190,22
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2CloseD
+                            ImageNormal=GI,Bm.FormShip2.2CloseN
+                            ImageNormalA=GI,Bm.FormShip2.2CloseA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_Exit
+                            Pos=54,560,1
+                            Size=68,39
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FHD_LeftStats.BothPanels
+                            ImageDown=GI,Bm.FormShip2.2RHOpenD
+                            ImageNormal=GI,Bm.FormShip2.2RHOpenN
+                            ImageNormalA=GI,Bm.FormShip2.2RHOpenA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_FHD_StatsKeepOpen
+                            OnPressCode ~{
+                                01=if(FormCurShip() != Player()) { ButtonClick('Ship','FromRH'); exit; }
+                                02=if(UICheckElement('Ship','PanelRight','IsActive')) ButtonClick('Ship','ToRH');
+                                03=InterfaceState('Ship','FHD_LeftStatsPanel',1);
+                            }
+                            Pos=134,561,-1
+                            Size=69,37
+                            Style=Style.GB.SoundNormal
+                        }
+                        Image ^{
+                            Image=GI,Bm.FormShip2.2Right
+                            Name=FHD_Clipped_RightOpen
+                            Pos=0,0,3
+                            Size=328,598
+                        }
+                        Image ^{
+                            Image=GI,Bm.FormShip2.PRankForm
+                            Name=FHD_Clipped_PRankForm
+                            Pos=47,19,2
+                            Size=201,35
+                        }
+                        Image ^{
+                            Name=FHD_Clipped_RankI
+                            Pos=147,52,1
+                            Size=94,30
+                        }
+                        Image ^{
+                            Image=GI,Bm.FormShip2.2NextRank
+                            Name=FHD_Clipped_RankAdd
+                            Pos=150,58,0
+                            Size=20,20
+                        }
+                        Image ^{
+                            Name=FHD_Clipped_RankI2
+                            Pos=147,52,1
+                            Size=94,33
+                        }
+                        Image ^{
+                            Image=GI,Bm.FormShip2.NextPirateRank
+                            Name=FHD_Clipped_RankAdd2
+                            Pos=150,27,0
+                            Size=20,20
+                        }
+                        Image ^{
+                            Name=FHD_Clipped_CaptainI
+                            Pos=46,40,4
+                            Size=99,110
+                        }
+                        Image ^{
+                            Name=FHD_Clipped_LifeLeft
+                            Pos=44,78,-1
+                            Size=6,35
+                        }
+                        Image ^{
+                            Name=FHD_Clipped_LifeRight
+                            Pos=141,78,-1
+                            Size=6,35
+                        }
+                        Image ^{
+                            Image=GI,Bm.SB.2V1_UpH
+                            Pos=222,399,1
+                            Size=17,22
+                        }
+                        Image ^{
+                            Image=GI,Bm.SB.2V1_DownH
+                            Pos=222,520,1
+                            Size=17,22
+                        }
+                        Label ^{
+                            AlignX=Left
+                            AlignY=CenterEx
+                            Name=FHD_Clipped_ShipName
+                            Pos=150,76,0
+                            Size=106,39
+                            Style=Style.Label.2Normal
+                            TextColor=0,0,0
+                            WordWrap=True
+                        }
+                        Label ^{
+                            AlignX=Left
+                            AlignY=CenterEx
+                            Name=FHD_Clipped_CharName
+                            Pos=150,119,0
+                            Size=106,22
+                            Style=Style.Label.2Normal
+                            TextColor=0,0,0
+                            WordWrap=True
+                        }
+                        Label ^{
+                            AlignX=Center
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Pos=77,383,0
+                            Size=133,30
+                            Text=FormShip.AddInfo
+                            TextColor=45,105,124
+                            WordWrap=True
+                        }
+                        Name=FHD_Clipped_FHD_LeftStatsPanel
+                        Panel ^{
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2SkillAddD
+                                ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                                ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_Skill0Add
+                                Pos=111,246,-1
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2SkillAddD
+                                ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                                ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_Skill1Add
+                                Pos=172,246,-1
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2SkillAddD
+                                ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                                ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_Skill2Add
+                                Pos=233,246,-1
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2SkillAddD
+                                ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                                ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_Skill3Add
+                                Pos=111,314,-1
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2SkillAddD
+                                ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                                ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_Skill4Add
+                                Pos=172,314,-1
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2SkillAddD
+                                ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                                ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_Skill5Add
+                                Pos=233,314,-1
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            Image ^{
+                                Image=GI,Bm.FormShip2.2SkillNormal
+                                KindX=Left
+                                Name=FHD_Clipped_Skill0
+                                Pos=124,199,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FormShip2.2SkillNormal
+                                KindX=Left
+                                Name=FHD_Clipped_Skill1
+                                Pos=185,199,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FormShip2.2SkillNormal
+                                KindX=Left
+                                Name=FHD_Clipped_Skill2
+                                Pos=246,199,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FormShip2.2SkillNormal
+                                KindX=Left
+                                Name=FHD_Clipped_Skill3
+                                Pos=124,267,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FormShip2.2SkillNormal
+                                KindX=Left
+                                Name=FHD_Clipped_Skill4
+                                Pos=185,267,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FormShip2.2SkillNormal
+                                KindX=Left
+                                Name=FHD_Clipped_Skill5
+                                Pos=246,267,0
+                                Size=29,43
+                            }
+                            Label ^{
+                                AlignX=Center
+                                AlignY=CenterEx
+                                Font=Font.2Ranger
+                                Pos=118,173,0
+                                Size=135,15
+                                Text=FormShip.Skills
+                                TextColor=45,105,124
+                                WordWrap=True
+                            }
+                            Label ^{
+                                AlignX=Right
+                                AlignY=CenterEx
+                                Font=Font.2Ranger
+                                Name=FHD_Clipped_TextPoints
+                                Pos=85,343,0
+                                Size=92,15
+                                Text=FormShip.Points
+                                TextColor=45,105,124
+                                WordWrap=True
+                            }
+                            Label ^{
+                                AlignX=Center
+                                AlignY=CenterEx
+                                Name=FHD_Clipped_SkillFreePoints
+                                Pos=195,340,0
+                                Size=78,19
+                                Style=Style.Label.2Normal
+                                TextColor=0,0,0
+                            }
+                            Name=FHD_Clipped_Skills
+                            Panel ^{
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillPositive
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill0p
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillNegative
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill0n
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Name=FHD_Clipped_Skill0c
+                                Pos=124,199,-1
+                                Size=29,43
+                            }
+                            Panel ^{
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillPositive
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill1p
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillNegative
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill1n
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Name=FHD_Clipped_Skill1c
+                                Pos=185,199,-1
+                                Size=29,43
+                            }
+                            Panel ^{
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillPositive
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill2p
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillNegative
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill2n
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Name=FHD_Clipped_Skill2c
+                                Pos=246,199,-1
+                                Size=29,43
+                            }
+                            Panel ^{
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillPositive
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill3p
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillNegative
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill3n
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Name=FHD_Clipped_Skill3c
+                                Pos=124,267,-1
+                                Size=29,43
+                            }
+                            Panel ^{
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillPositive
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill4p
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillNegative
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill4n
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Name=FHD_Clipped_Skill4c
+                                Pos=185,267,-1
+                                Size=29,43
+                            }
+                            Panel ^{
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillPositive
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill5p
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Image ^{
+                                    Image=GI,Bm.FormShip2.2SkillNegative
+                                    KindX=Left
+                                    Name=FHD_Clipped_Skill5n
+                                    Pos=0,0,0
+                                    Size=29,43
+                                }
+                                Name=FHD_Clipped_Skill5c
+                                Pos=246,267,-1
+                                Size=29,43
+                            }
+                            Pos=-43,0
+                            Size=328,598
+                            Zone ^{
+                                Kind=Rect
+                                Name=FHD_Clipped_Skill0z
+                                Pos=95,199,0
+                                Size=58,65
+                            }
+                            Zone ^{
+                                Kind=Rect
+                                Name=FHD_Clipped_Skill1z
+                                Pos=156,199,0
+                                Size=58,65
+                            }
+                            Zone ^{
+                                Kind=Rect
+                                Name=FHD_Clipped_Skill2z
+                                Pos=217,199,0
+                                Size=58,65
+                            }
+                            Zone ^{
+                                Kind=Rect
+                                Name=FHD_Clipped_Skill3z
+                                Pos=95,267,0
+                                Size=58,65
+                            }
+                            Zone ^{
+                                Kind=Rect
+                                Name=FHD_Clipped_Skill4z
+                                Pos=156,267,0
+                                Size=58,65
+                            }
+                            Zone ^{
+                                Kind=Rect
+                                Name=FHD_Clipped_Skill5z
+                                Pos=217,267,0
+                                Size=58,65
+                            }
+                        }
+                        Panel ^{
+                            Image ^{
+                                Active=False
+                                Image=GI,Bm.FormShip2.2PR_SR
+                                Name=FHD_Clipped_CustomRankImage_2
+                                OnMouseEnterCode ^{
+                                    01=int infos=ShipFindCustomShipInfoByType(Player(),'Science_rank_infos');
+                                    02=int rank_pos=ShipCustomShipInfoData(Player(),infos,1);
+                                    03=int holes_left=ShipCustomShipInfoData(Player(),infos,2);
+                                    04=InterfaceState('Ship','CustomRank_'+rank_pos,1);
+                                    05=InterfaceText('Ship','CustomRankName_'+rank_pos,ShipCustomShipInfoTextData(Player(),infos,2));
+                                    06=str text;
+                                    07=if(holes_left)text=' '+CT('RankScientific.ToPromo');
+                                    08=else text=' '+CT('RankScientific.Promo');
+                                    09=if(holes_left==-10)text=' '+CT('RankScientific.NoPromo');
+                                    10=str decl;
+                                    11=int tint=holes_left;
+                                    12=if(tint<=0)decl='';
+                                    13=else if(tint==1)decl='OneHole';
+                                    14=else if(tint>=2 && tint<=4)decl='FewHoles';
+                                    15=else if(tint>=5 && tint<=20)decl='SomeHoles';
+                                    16=else
+                                    17 ^{
+                                        01=tint=substr(holes_left,1);
+                                        02=if(tint==1)decl='OneHole';
+                                        03=else if(tint>=2 && tint<=4)decl='FewHoles';
+                                        04=else if((tint>=5 && tint<=9) || tint==0)decl='SomeHoles';
+                                    }
+                                    18=InterfaceText('Ship','CustomRankText_'+rank_pos,ShipCustomShipInfoTextData(Player(),infos,1)+Format(text,'<Holes>',holes_left,'<HolesDeclension>','</color>'+CT('RankScientific.'+decl)));
+                                }
+                                OnMouseLeaveCode ^{
+                                    01=InterfaceState('Ship','CustomRank_2',-1);
+                                    02=InterfaceState('Ship','CustomRank_3',-1);
+                                    03=InterfaceState('Ship','CustomRank_4',-1);
+                                    04=InterfaceState('Ship','CustomRank_5',-1);
+                                }
+                                Pos=5,-2
+                                Size=96,26
+                            }
+                            Image ^{
+                                Active=False
+                                Image=GI,Bm.FormShip2.2NextRank
+                                Name=FHD_Clipped_CustomRankImage_2_NR
+                                Pos=80,2,-1
+                                Size=20,20
+                            }
+                            Pos=183,26
+                            Size=110,40
+                        }
+                        Panel ^{
+                            Active=False
+                            GraphButton ^{
+                                ImageDown=GI,Bm.FormShip2.2PerkD
+                                ImageNormal=GI,Bm.FormShip2.2PerkN
+                                ImageNormalA=GI,Bm.FormShip2.2PerkA
+                                Kind=Normal
+                                KindHit=Rect
+                                Name=FHD_Clipped_PerksUpButton
+                                OnPressCode ^{
+                                    00=OpenCustomForm('PerksForm');
+                                }
+                                Pos=0,0,0
+                                Size=18,18
+                                Style=Style.GB.SoundNormal
+                            }
+                            Name=FHD_Clipped_PerksUpPanel
+                            Pos=220,171,0
+                            Size=18,18
+                        }
+                        PanelScrollBar ^{
+                            ActiveBarY=True
+                            ExternalSB=True
+                            MoveWorld=True
+                            Name=FHD_Clipped_PanelAddInfo
+                            Pos=48,418,0
+                            PosAutoBarY=False
+                            RectBarY=222,399,239,542
+                            Size=168,126
+                            StyleBarY=Style.ScrollBar.2V1
+                            UnlimitedWorld=False
+                        }
+                        Pos=-280,15
+                        Size=430,598
+                    }
+                    Panel ^{
+                        Active=False
+                        GraphButton ^{
+                            Help=FormShip.CloseHold
+                            ImageDown=GI,Bm.FormShip2.2RHCloseD
+                            ImageNormal=GI,Bm.FormShip2.2RHCloseN
+                            ImageNormalA=GI,Bm.FormShip2.2RHCloseA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_FromRH
+                            Pos=125,561,-1
+                            Size=69,37
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2CloseD
+                            ImageNormal=GI,Bm.FormShip2.2CloseN
+                            ImageNormalA=GI,Bm.FormShip2.2CloseA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_ExitRH
+                            Pos=206,560,1
+                            Size=68,39
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDisable=GI,Bm.FormShip2.2RHUpH
+                            ImageDown=GI,Bm.FormShip2.2RHUpD
+                            ImageNormal=GI,Bm.FormShip2.2RHUpN
+                            ImageNormalA=GI,Bm.FormShip2.2RHUpA
+                            Kind=Disable
+                            KindHit=Rect
+                            Name=FHD_Clipped_UpRH
+                            Pos=301,274,-1
+                            Size=24,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDisable=GI,Bm.FormShip2.2RHDownH
+                            ImageDown=GI,Bm.FormShip2.2RHDownD
+                            ImageNormal=GI,Bm.FormShip2.2RHDownN
+                            ImageNormalA=GI,Bm.FormShip2.2RHDownA
+                            Kind=Disable
+                            KindHit=Rect
+                            Name=FHD_Clipped_DownRH
+                            Pos=301,297,-1
+                            Size=24,19
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpLoadRocketsInHold
+                            ImageDown=GI,Bm.FormShip2.LoadRocketsInHoldD
+                            ImageNormal=GI,Bm.FormShip2.LoadRocketsInHoldN
+                            ImageNormalA=GI,Bm.FormShip2.LoadRocketsInHoldA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_LoadRocketsInHold
+                            Pos=81,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSellAllFromHold
+                            ImageDown=GI,Bm.FormShip2.SellAllFromHoldD
+                            ImageNormal=GI,Bm.FormShip2.SellAllFromHoldN
+                            ImageNormalA=GI,Bm.FormShip2.SellAllFromHoldA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_SellAllFromHold
+                            Pos=123,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSortType
+                            ImageDown=GI,Bm.FormShip2.2RHSortTypeD
+                            ImageNormal=GI,Bm.FormShip2.2RHSortTypeN
+                            ImageNormalA=GI,Bm.FormShip2.2RHSortTypeA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_SortTypeRH
+                            Pos=165,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSortSize
+                            ImageDown=GI,Bm.FormShip2.2RHSortSizeD
+                            ImageNormal=GI,Bm.FormShip2.2RHSortSizeN
+                            ImageNormalA=GI,Bm.FormShip2.2RHSortSizeA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_SortSizeRH
+                            Pos=207,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSortMoney
+                            ImageDown=GI,Bm.FormShip2.2RHSortMoneyD
+                            ImageNormal=GI,Bm.FormShip2.2RHSortMoneyN
+                            ImageNormalA=GI,Bm.FormShip2.2RHSortMoneyA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_SortMoneyRH
+                            Pos=249,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        Image ^{
+                            Image=GI,Bm.FormShip2.2RHBg
+                            Name=FHD_Clipped_RHOpen
+                            Pos=0,0,2
+                            Size=328,598
+                        }
+                        Label ^{
+                            AlignX=Center
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Pos=154,27,0
+                            Size=68,21
+                            Text=FormShip.LHold
+                            TextColor=31,19,4
+                            TextShadow=1
+                            TextShadowColor=209,144,62
+                            WordWrap=True
+                        }
+                        Name=FHD_Clipped_PanelRH
+                        Panel ^{
+                            Name=FHD_Clipped_PanelItemRH
+                            Pos=82,59,-1
+                            Size=208,460
+                        }
+                        Pos=410,12
+                        Size=430,598
+                        _Label ^{
+                            AlignX=Right
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Pos=80,525,0
+                            Size=82,20
+                            Text=FormShip.LSort
+                            TextColor=0,24,41
+                            TextShadow=1
+                            TextShadowColor=61,88,95
+                            WordWrap=True
+                        }
+                    }
+                    Panel ^{
+                        GraphButton ^{
+                            Active=False
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=ToRH
+                            Pos=0,0
+                            Size=1,1
+                        }
+                        GraphButton ^{
+                            Active=False
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FHD_Clipped_FromRHAnchor
+                            Pos=0,0
+                            Size=1,1
+                        }
+                        Name=PanelRight
+                        Pos=410,12
+                        Size=430,598
+                    }
+                }
+            }
+            Panel ^{
+            }
+            Panel ^{
+                Zone ^{
+                    Active=True
+                    Kind=Rect
+                    Name=FHD_LeftCargoAutoCloseArea
+                    Pos=-93,49
+                    PosAutoCorrection=True
+                    PosAutoCorrectionXCoef=0.5
+                    PosAutoCorrectionYCoef=0.5
+                    Size=1018,601
+                }
+            }
+            Panel ^{
+            }
+            Panel ^{
+                Active=True
+                Name=FHD_DualPanelsRoot
+                Panel ^{
+                    Name=PanelRH
+                    Panel ^{
+                        Active=True
+                        GraphButton ^{
+                            Active=False
+                            Help=FormShip.CloseHold
+                            ImageDown=GI,Bm.FormShip2.2RHCloseD
+                            ImageNormal=GI,Bm.FormShip2.2RHCloseN
+                            ImageNormalA=GI,Bm.FormShip2.2RHCloseA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=FromRH
+                            Pos=327,0,-1
+                            Size=1,1
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Active=True
+                            ImageDown=GI,Bm.FormShip2.2CloseD
+                            ImageNormal=GI,Bm.FormShip2.2CloseN
+                            ImageNormalA=GI,Bm.FormShip2.2CloseA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=ExitRH
+                            Pos=206,560,1
+                            Size=68,39
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDisable=GI,Bm.FormShip2.2RHUpH
+                            ImageDown=GI,Bm.FormShip2.2RHUpD
+                            ImageNormal=GI,Bm.FormShip2.2RHUpN
+                            ImageNormalA=GI,Bm.FormShip2.2RHUpA
+                            Kind=Disable
+                            KindHit=Rect
+                            Name=UpRH
+                            Pos=301,274,-1
+                            Size=24,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDisable=GI,Bm.FormShip2.2RHDownH
+                            ImageDown=GI,Bm.FormShip2.2RHDownD
+                            ImageNormal=GI,Bm.FormShip2.2RHDownN
+                            ImageNormalA=GI,Bm.FormShip2.2RHDownA
+                            Kind=Disable
+                            KindHit=Rect
+                            Name=DownRH
+                            Pos=301,297,-1
+                            Size=24,19
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpLoadRocketsInHold
+                            ImageDown=GI,Bm.FormShip2.LoadRocketsInHoldD
+                            ImageNormal=GI,Bm.FormShip2.LoadRocketsInHoldN
+                            ImageNormalA=GI,Bm.FormShip2.LoadRocketsInHoldA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=LoadRocketsInHold
+                            Pos=81,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSellAllFromHold
+                            ImageDown=GI,Bm.FormShip2.SellAllFromHoldD
+                            ImageNormal=GI,Bm.FormShip2.SellAllFromHoldN
+                            ImageNormalA=GI,Bm.FormShip2.SellAllFromHoldA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=SellAllFromHold
+                            Pos=123,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSortType
+                            ImageDown=GI,Bm.FormShip2.2RHSortTypeD
+                            ImageNormal=GI,Bm.FormShip2.2RHSortTypeN
+                            ImageNormalA=GI,Bm.FormShip2.2RHSortTypeA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=SortTypeRH
+                            Pos=165,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSortSize
+                            ImageDown=GI,Bm.FormShip2.2RHSortSizeD
+                            ImageNormal=GI,Bm.FormShip2.2RHSortSizeN
+                            ImageNormalA=GI,Bm.FormShip2.2RHSortSizeA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=SortSizeRH
+                            Pos=207,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            Help=FormShip.HelpSortMoney
+                            ImageDown=GI,Bm.FormShip2.2RHSortMoneyD
+                            ImageNormal=GI,Bm.FormShip2.2RHSortMoneyN
+                            ImageNormalA=GI,Bm.FormShip2.2RHSortMoneyA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=SortMoneyRH
+                            Pos=249,526,-1
+                            Size=40,20
+                            Style=Style.GB.SoundNormal
+                        }
+                        Image ^{
+                            Image=GI,Bm.FormShip2.2RHBg
+                            Name=RHOpen
+                            Pos=0,0,2
+                            Size=328,598
+                        }
+                        Label ^{
+                            AlignX=Center
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Pos=154,27,0
+                            Size=68,21
+                            Text=FormShip.LHold
+                            TextColor=31,19,4
+                            TextShadow=1
+                            TextShadowColor=209,144,62
+                            WordWrap=True
+                        }
+                        Name=FHD_LeftCargo
+                        Panel ^{
+                            Name=PanelItemRH
+                            Pos=82,59,-1
+                            Size=208,460
+                        }
+                        Pos=280,0,6
+                        Size=328,598
+                        _Label ^{
+                            AlignX=Left
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Pos=80,525,0
+                            Size=82,20
+                            Text=FormShip.LSort
+                            TextColor=0,24,41
+                            TextShadow=1
+                            TextShadowColor=61,88,95
+                            WordWrap=True
+                        }
+                    }
+                    Pos=0,0
+                    Size=1018,598
+                }
+                Panel ^{
+                    Active=True
+                    GAI ^{
+                        KindX=Center
+                        KindY=Center
+                        Name=CaptainA
+                        PBuf=True
+                        Pos=140,40,4
+                        Size=99,110
+                        TransColor=255,0,255
+                    }
+                    GraphBuf ^{
+                        Name=RewardsImg
+                        Pos=46,150,-1
+                        Size=190,22
+                    }
+                    GraphButton ^{
+                        Active=False
+                        ImageDown=GI,Bm.FHD_LeftStats.CloseD
+                        ImageNormal=GI,Bm.FHD_LeftStats.CloseN
+                        ImageNormalA=GI,Bm.FHD_LeftStats.CloseA
+                        Kind=Normal
+                        KindHit=Rect
+                        Name=Exit
+                        Pos=54,560,1
+                        Size=68,39
+                        Style=Style.GB.SoundNormal
+                    }
+                    GraphButton ^{
+                        Active=False
+                        Help=FormShip.OpenHold
+                        ImageDown=GI,Bm.FormShip2.2RHOpenD
+                        ImageNormal=GI,Bm.FormShip2.2RHOpenN
+                        ImageNormalA=GI,Bm.FormShip2.2RHOpenA
+                        Kind=Normal
+                        KindHit=Rect
+                        Name=FHD_Clipped_StatsToRH
+                        Pos=327,0,-1
+                        Size=1,1
+                        Style=Style.GB.SoundNormal
+                    }
+                    Image ^{
+                        Image=GI,Bm.FHD_LeftStats.Frame
+                        Name=RightOpen
+                        Pos=0,0,3
+                        Size=328,598
+                    }
+                    Image ^{
+                        Image=GI,Bm.FormShip2.PRankForm
+                        Name=PRankForm
+                        Pos=37,19,2
+                        Size=201,35
+                    }
+                    Image ^{
+                        Name=RankI
+                        Pos=44,52,1
+                        Size=94,30
+                    }
+                    Image ^{
+                        Image=GI,Bm.FormShip2.2NextRank
+                        Name=RankAdd
+                        Pos=47,58,0
+                        Size=20,20
+                    }
+                    Image ^{
+                        Name=RankI2
+                        Pos=44,52,1
+                        Size=94,33
+                    }
+                    Image ^{
+                        Name=CaptainI
+                        Pos=140,40,4
+                        Size=99,110
+                    }
+                    Image ^{
+                        Name=LifeLeft
+                        Pos=235,78,-1
+                        Size=6,35
+                    }
+                    Image ^{
+                        Name=LifeRight
+                        Pos=138,78,-1
+                        Size=6,35
+                    }
+                    Image ^{
+                        Image=GI,Bm.SB.2V1_UpH
+                        Pos=46,399,1
+                        Size=17,22
+                    }
+                    Image ^{
+                        Image=GI,Bm.SB.2V1_DownH
+                        Pos=46,520,1
+                        Size=17,22
+                    }
+                    Label ^{
+                        AlignX=Right
+                        AlignY=CenterEx
+                        Name=ShipName
+                        Pos=29,76,0
+                        Size=106,39
+                        Style=Style.Label.2Normal
+                        TextColor=0,0,0
+                        WordWrap=True
+                    }
+                    Label ^{
+                        AlignX=Right
+                        AlignY=CenterEx
+                        Name=CharName
+                        Pos=29,119,0
+                        Size=106,22
+                        Style=Style.Label.2Normal
+                        TextColor=0,0,0
+                        WordWrap=True
+                    }
+                    Label ^{
+                        AlignX=Center
+                        AlignY=CenterEx
+                        Font=Font.2Ranger
+                        Pos=75,383,0
+                        Size=133,30
+                        Text=FormShip.AddInfo
+                        TextColor=45,105,124
+                        WordWrap=True
+                    }
+                    Name=FHD_LeftStatsPanel
+                    Panel ^{
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2SkillAddD
+                            ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                            ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=Skill0Add
+                            Pos=199,246,-1
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2SkillAddD
+                            ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                            ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=Skill1Add
+                            Pos=138,246,-1
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2SkillAddD
+                            ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                            ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=Skill2Add
+                            Pos=77,246,-1
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2SkillAddD
+                            ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                            ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=Skill3Add
+                            Pos=199,314,-1
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2SkillAddD
+                            ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                            ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=Skill4Add
+                            Pos=138,314,-1
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2SkillAddD
+                            ImageNormal=GI,Bm.FormShip2.2SkillAddN
+                            ImageNormalA=GI,Bm.FormShip2.2SkillAddA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=Skill5Add
+                            Pos=77,314,-1
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        Image ^{
+                            Image=GI,Bm.FHD_LeftStats.SkillNormalMirrored
+                            KindX=Left
+                            Name=Skill0
+                            Pos=175,199,0
+                            Size=29,43
+                        }
+                        Image ^{
+                            Image=GI,Bm.FHD_LeftStats.SkillNormalMirrored
+                            KindX=Left
+                            Name=Skill1
+                            Pos=114,199,0
+                            Size=29,43
+                        }
+                        Image ^{
+                            Image=GI,Bm.FHD_LeftStats.SkillNormalMirrored
+                            KindX=Left
+                            Name=Skill2
+                            Pos=53,199,0
+                            Size=29,43
+                        }
+                        Image ^{
+                            Image=GI,Bm.FHD_LeftStats.SkillNormalMirrored
+                            KindX=Left
+                            Name=Skill3
+                            Pos=175,267,0
+                            Size=29,43
+                        }
+                        Image ^{
+                            Image=GI,Bm.FHD_LeftStats.SkillNormalMirrored
+                            KindX=Left
+                            Name=Skill4
+                            Pos=114,267,0
+                            Size=29,43
+                        }
+                        Image ^{
+                            Image=GI,Bm.FHD_LeftStats.SkillNormalMirrored
+                            KindX=Left
+                            Name=Skill5
+                            Pos=53,267,0
+                            Size=29,43
+                        }
+                        Label ^{
+                            AlignX=Center
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Pos=75,173,0
+                            Size=135,15
+                            Text=FormShip.Skills
+                            TextColor=45,105,124
+                            WordWrap=True
+                        }
+                        Label ^{
+                            AlignX=Left
+                            AlignY=CenterEx
+                            Font=Font.2Ranger
+                            Name=TextPoints
+                            Pos=151,343,0
+                            Size=92,15
+                            Text=FormShip.Points
+                            TextColor=45,105,124
+                            WordWrap=True
+                        }
+                        Label ^{
+                            AlignX=Center
+                            AlignY=CenterEx
+                            Name=SkillFreePoints
+                            Pos=55,340,0
+                            Size=78,19
+                            Style=Style.Label.2Normal
+                            TextColor=0,0,0
+                        }
+                        Name=Skills
+                        Panel ^{
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillPositiveMirrored
+                                KindX=Left
+                                Name=Skill0p
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillNegativeMirrored
+                                KindX=Left
+                                Name=Skill0n
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Name=Skill0c
+                            Pos=175,199,-1
+                            Size=29,43
+                        }
+                        Panel ^{
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillPositiveMirrored
+                                KindX=Left
+                                Name=Skill1p
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillNegativeMirrored
+                                KindX=Left
+                                Name=Skill1n
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Name=Skill1c
+                            Pos=114,199,-1
+                            Size=29,43
+                        }
+                        Panel ^{
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillPositiveMirrored
+                                KindX=Left
+                                Name=Skill2p
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillNegativeMirrored
+                                KindX=Left
+                                Name=Skill2n
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Name=Skill2c
+                            Pos=53,199,-1
+                            Size=29,43
+                        }
+                        Panel ^{
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillPositiveMirrored
+                                KindX=Left
+                                Name=Skill3p
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillNegativeMirrored
+                                KindX=Left
+                                Name=Skill3n
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Name=Skill3c
+                            Pos=175,267,-1
+                            Size=29,43
+                        }
+                        Panel ^{
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillPositiveMirrored
+                                KindX=Left
+                                Name=Skill4p
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillNegativeMirrored
+                                KindX=Left
+                                Name=Skill4n
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Name=Skill4c
+                            Pos=114,267,-1
+                            Size=29,43
+                        }
+                        Panel ^{
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillPositiveMirrored
+                                KindX=Left
+                                Name=Skill5p
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Image ^{
+                                Image=GI,Bm.FHD_LeftStats.SkillNegativeMirrored
+                                KindX=Left
+                                Name=Skill5n
+                                Pos=0,0,0
+                                Size=29,43
+                            }
+                            Name=Skill5c
+                            Pos=53,267,-1
+                            Size=29,43
+                        }
+                        Pos=0,0
+                        Size=328,598
+                        Zone ^{
+                            Kind=Rect
+                            Name=Skill0z
+                            Pos=175,199,0
+                            Size=58,65
+                        }
+                        Zone ^{
+                            Kind=Rect
+                            Name=Skill1z
+                            Pos=114,199,0
+                            Size=58,65
+                        }
+                        Zone ^{
+                            Kind=Rect
+                            Name=Skill2z
+                            Pos=53,199,0
+                            Size=58,65
+                        }
+                        Zone ^{
+                            Kind=Rect
+                            Name=Skill3z
+                            Pos=175,267,0
+                            Size=58,65
+                        }
+                        Zone ^{
+                            Kind=Rect
+                            Name=Skill4z
+                            Pos=114,267,0
+                            Size=58,65
+                        }
+                        Zone ^{
+                            Kind=Rect
+                            Name=Skill5z
+                            Pos=53,267,0
+                            Size=58,65
+                        }
+                    }
+                    Panel ^{
+                        Image ^{
+                            Active=False
+                            Image=GI,Bm.FormShip2.2PR_SR
+                            Name=CustomRankImage_2
+                            OnMouseEnterCode ^{
+                                01=int infos=ShipFindCustomShipInfoByType(Player(),'Science_rank_infos');
+                                02=int rank_pos=ShipCustomShipInfoData(Player(),infos,1);
+                                03=int holes_left=ShipCustomShipInfoData(Player(),infos,2);
+                                04=InterfaceState('Ship','CustomRank_'+rank_pos,1);
+                                05=InterfaceText('Ship','CustomRankName_'+rank_pos,ShipCustomShipInfoTextData(Player(),infos,2));
+                                06=str text;
+                                07=if(holes_left)text=' '+CT('RankScientific.ToPromo');
+                                08=else text=' '+CT('RankScientific.Promo');
+                                09=if(holes_left==-10)text=' '+CT('RankScientific.NoPromo');
+                                10=str decl;
+                                11=int tint=holes_left;
+                                12=if(tint<=0)decl='';
+                                13=else if(tint==1)decl='OneHole';
+                                14=else if(tint>=2 && tint<=4)decl='FewHoles';
+                                15=else if(tint>=5 && tint<=20)decl='SomeHoles';
+                                16=else
+                                17 ^{
+                                    01=tint=substr(holes_left,1);
+                                    02=if(tint==1)decl='OneHole';
+                                    03=else if(tint>=2 && tint<=4)decl='FewHoles';
+                                    04=else if((tint>=5 && tint<=9) || tint==0)decl='SomeHoles';
+                                }
+                                18=InterfaceText('Ship','CustomRankText_'+rank_pos,ShipCustomShipInfoTextData(Player(),infos,1)+Format(text,'<Holes>',holes_left,'<HolesDeclension>','</color>'+CT('RankScientific.'+decl)));
+                            }
+                            OnMouseLeaveCode ^{
+                                01=InterfaceState('Ship','CustomRank_2',-1);
+                                02=InterfaceState('Ship','CustomRank_3',-1);
+                                03=InterfaceState('Ship','CustomRank_4',-1);
+                                04=InterfaceState('Ship','CustomRank_5',-1);
+                            }
+                            Pos=5,-2
+                            Size=96,26
+                        }
+                        Image ^{
+                            Active=False
+                            Image=GI,Bm.FormShip2.2NextRank
+                            Name=CustomRankImage_2_NR
+                            Pos=80,2,-1
+                            Size=20,20
+                        }
+                        Pos=38,26
+                        Size=110,40
+                    }
+                    Panel ^{
+                        Active=False
+                        GraphButton ^{
+                            ImageDown=GI,Bm.FormShip2.2PerkD
+                            ImageNormal=GI,Bm.FormShip2.2PerkN
+                            ImageNormalA=GI,Bm.FormShip2.2PerkA
+                            Kind=Normal
+                            KindHit=Rect
+                            Name=PerksUpButton
+                            OnPressCode ^{
+                                00=OpenCustomForm('PerksForm');
+                            }
+                            Pos=0,0,0
+                            Size=18,18
+                            Style=Style.GB.SoundNormal
+                        }
+                        Name=PerksUpPanel
+                        Pos=47,171,0
+                        Size=18,18
+                    }
+                    Panel ^{
+                        Active=True
+                        Image ^{
+                            Image=GI,Bm.FormShip2.NextPirateRank
+                            Name=RankAdd2
+                            Pos=193,58,0
+                            Size=20,20
+                        }
+                        Name=FHD_RankAdd2Wrap
+                        Pos=-146,0,0
+                        Size=230,90
+                    }
+                    PanelScrollBar ^{
+                        ActiveBarY=True
+                        ExternalSB=True
+                        MoveWorld=True
+                        Name=PanelAddInfo
+                        Pos=69,418,0
+                        PosAutoBarY=False
+                        RectBarY=46,399,63,542
+                        Size=168,126
+                        StyleBarY=Style.ScrollBar.2V1
+                        UnlimitedWorld=False
+                    }
+                    Pos=0,3,5
+                    Size=328,598
+                }
+                Pos=-93,49,7
+                PosAutoCorrection=True
+                PosAutoCorrectionXCoef=0.5
+                PosAutoCorrectionYCoef=0.5
+                Size=1018,601
+            }
+        }
+    }
+}

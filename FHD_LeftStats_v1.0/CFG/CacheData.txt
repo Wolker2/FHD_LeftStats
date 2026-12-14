@@ -1,0 +1,15 @@
+Bm ^{
+    FHD_LeftStats ^{
+        CargoBackgroundMirrored=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\CargoBackgroundMirrored.gi
+        CloseA=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\CloseA.gi
+        CloseD=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\CloseD.gi
+        CloseN=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\CloseN.gi
+        Frame=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\Frame.gi
+        HoldA=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\HoldA.gi
+        HoldD=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\HoldD.gi
+        HoldN=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\HoldN.gi
+        SkillNegativeMirrored=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\SkillNegativeMirrored.gi
+        SkillNormalMirrored=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\SkillNormalMirrored.gi
+        SkillPositiveMirrored=Mods\FHD_MODS\FHD_LeftStats\DATA\Image\SkillPositiveMirrored.gi
+    }
+}

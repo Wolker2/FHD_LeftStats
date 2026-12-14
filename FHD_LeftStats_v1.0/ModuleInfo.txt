@@ -1,0 +1,20 @@
+Name=FHD_LeftStats
+Section=FHD_MODS
+Author=Prolog_D
+Dependence=
+Conflict=FHD_Nanotech
+Priority=100
+Languages=Rus,Eng
+SmallDescription=<color=0,132,15>FHD_LeftStats Ч статистика слева и трюм справа</color>
+SmallDescription=<color=255,215,0>ver.1.0</color>
+SmallDescription=ќдновременное отображение панели статистики пилота (слева) и трюма (справа).
+FullDescription=ѕозвол€ет одновременно открывать панель характеристик пилота слева и трюм корабл€ справа в окне корабл€. ¬ключает отзеркаленную графику панели и шкал навыков, поддержку научных званий (ExpScienceRanks) и кнопки доп. навыков (ExpSkills), корректное позиционирование стрелки повышени€ звани€ и совместимость с автозакрытием окна кликом вне него.
+FullDescription=<color=0,132,15>”становка:</color> Mods\FHD_MODS\FHD_LeftStats
+SmallDescription=------------------------------------  <color=0,200,255>ENG</color>  ----------------------------------------
+FullDescription=------------------------------------  <color=0,200,255>ENG</color>  ----------------------------------------
+Languages=Eng,Rus
+SmallDescription=<color=0,132,15>FHD_LeftStats Ч Left Stats & Right Cargo</color>
+SmallDescription=<color=255,215,0>ver.1.0</color>
+SmallDescription=Displays pilot statistics on the left and cargo hold on the right simultaneously.
+FullDescription=Allows the pilot statistics panel (left) and ship cargo hold (right) to be displayed simultaneously in the Ship screen. Includes mirrored panel and skill bar graphics, compatibility with ExpScienceRanks and ExpSkills, accurate rank promotion arrow positioning, and full support for auto-closing the window on outside clicks.
+FullDescription=<color=0,132,15>Installation:</color> Mods\FHD_MODS\FHD_LeftStats
